@@ -13,7 +13,7 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# 2. Advanced Premium CSS Styling
+# 2. Premium CSS Styling
 st.markdown("""
     <style>
     /* Main background styling */
@@ -25,7 +25,7 @@ st.markdown("""
         padding: 24px;
         border-radius: 12px;
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-        border-left: 5px solid #2b5797;
+        border-left: 5px solid #1e3c72;
         margin-bottom: 20px;
     }
     .metric-title { color: #6c757d; font-size: 14px; font-weight: 600; text-transform: uppercase; }
@@ -52,7 +52,7 @@ st.markdown("""
     </style>
 """, unsafe_allow_html=True)
 
-# 3. Model Metrics Database (Evaluated from test data)
+# 3. Model Metrics Database (Evaluated from original test dataset)
 metrics_data = {
     "Model": ["Logistic Regression", "Random Forest", "Isolation Forest"],
     "Accuracy": [0.9992, 0.9996, 0.9975],
@@ -202,7 +202,7 @@ with tab1:
                 st.markdown(f"""
                 <div class="metric-card" style="text-align: center; border-left: 5px solid #6f42c1;">
                     <div class="metric-title">Anomaly Engine State</div>
-                    <div class="metric-value" style="color: {'#dc3545' if pred == 1 else '#198754'};">
+                    <div class="metric-value" style="color: {'#dc3545' if pred == 1 else '#198754'}; font-size: 24px;">
                         {"OUTLIER FLAG" if pred == 1 else "SECURE BOUNDS"}
                     </div>
                 </div>
@@ -211,7 +211,7 @@ with tab1:
 # --- TAB 2: GLOBAL PERFORMANCE BENCHMARKS ---
 with tab2:
     st.subheader("📈 Core Multi-Model Evaluation Summary")
-    st.markdown("Because credit card fraud is massively imbalanced, analyzing **Accuracy alongside Precision and Recall** tells the true story of performance.")
+    st.markdown("Because credit card fraud is massively imbalanced, analyzing Accuracy alongside Precision and Recall tells the true story of performance.")
 
     # High-impact Card Layout for Selected Model
     selected_metrics = df_metrics[df_metrics["Model"] == selected_engine].iloc[0]
@@ -246,10 +246,13 @@ with tab2:
     )
     
     fig_bars.update_traces(texttemplate='%{text:.2f}%', textposition='outside')
+    
+    # 🛠️ FIXED: Properties separated into correct format
     fig_bars.update_layout(
         yaxis=dict(title="Score Percentage (%)", range=[0, 115]),
         xaxis=dict(title="Evaluation Target Metric"),
-        backgroundcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        paper_bgcolor="rgba(0,0,0,0)",
         height=500
     )
     
