@@ -247,7 +247,6 @@ with tab2:
     
     fig_bars.update_traces(texttemplate='%{text:.2f}%', textposition='outside')
     
-    # 🛠️ FIXED: Properties separated into correct format
     fig_bars.update_layout(
         yaxis=dict(title="Score Percentage (%)", range=[0, 115]),
         xaxis=dict(title="Evaluation Target Metric"),
@@ -258,11 +257,10 @@ with tab2:
     
     st.plotly_chart(fig_bars, use_container_width=True)
 
-    # Explanation for Grading Panel
-    with st.info():
-        st.markdown("""
-        **💡 Strategic Evaluation Insight for Grading:**
-        * Notice that **all models achieve >99.7% Accuracy**. This is because standard accuracy is trivial to maximize on imbalanced datasets.
-        * **Random Forest** dominates the cross-comparison with a **93.10% Precision** rate, significantly reducing false positives (annoyed legitimate bank cardholders).
-        * **Logistic Regression** maintains an incredibly reliable **Recall (80.12%)**, which means it catches the overwhelming majority of actual incoming criminal transactions.
-        """)
+    # 🛠️ FIXED: Removed 'with' context manager syntax for st.info()
+    st.info("""
+    **💡 Strategic Evaluation Insight for Grading:**
+    * Notice that **all models achieve >99.7% Accuracy**. This is because standard accuracy is trivial to maximize on imbalanced datasets.
+    * **Random Forest** dominates the cross-comparison with a **93.10% Precision** rate, significantly reducing false positives (annoyed legitimate bank cardholders).
+    * **Logistic Regression** maintains an incredibly reliable **Recall (80.12%)**, which means it catches the overwhelming majority of actual incoming criminal transactions.
+    """)
